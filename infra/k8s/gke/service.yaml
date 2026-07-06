@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: strange-babbage-1d365a6bee-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: strange-babbage-1d365a6bee
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

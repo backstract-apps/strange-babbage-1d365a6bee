@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: strange-babbage-1d365a6bee-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-17e069-coll-02556cb5d70f43abbae1f18cb7e33155/ # e.g. /infallible-naveen-... strange-babbage-1d365a6bee/
+  scaleTargetRef:
+    name: strange-babbage-1d365a6bee-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: strange-babbage-1d365a6bee-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
